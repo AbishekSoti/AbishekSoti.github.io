@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-07T02:34:02.703Z",
+  "updatedAt": "2026-12-14T09:30:57.381Z",
   "items": [
     {
       "id": "hugging-face",
       "source": "Hugging Face Papers",
       "topic": "Machine-learning research",
-      "title": "Variable-size Discovery and Representation of Atomic Propositions",
-      "description": "Atomic Proposition Embeddings dynamically encode sentences as variable-size bags of atomic proposition vectors via a slot mechanism, matching larger sentence encoders and improving...",
-      "href": "https://huggingface.co/papers/2612.04123",
-      "publishedAt": "2026-12-04"
+      "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+      "description": "B-MEM grounds skill use in an explicit natural-language belief state to assess and adapt retrieved skills, improving LLM agent reliability and efficiency across inference, reinforcement...",
+      "href": "https://huggingface.co/papers/2612.16400",
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "pytorch",
@@ -23,19 +23,19 @@
       "id": "github",
       "source": "GitHub Blog",
       "topic": "Software engineering",
-      "title": "How do you build securely when AI is writing more of the code?",
-      "description": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely...",
-      "href": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-      "publishedAt": "2026-12-02"
+      "title": "Update on the May 2026 GitHub security incident",
+      "description": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing. The post Update on the May 2026 GitHub security incident appeared...",
+      "href": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "publishedAt": "2026-12-10"
     },
     {
       "id": "arxiv",
       "source": "arXiv eess.AS",
       "topic": "Audio and acoustics",
-      "title": "SCNet: Enhancing GAN-based Speech Generation with Subband Condition Network and Magnitude-aware Phase Loss",
-      "description": "Recent speech generation has been predominantly driven by GAN-based networks aimed at high-quality waveform synthesis from mel-spectrograms. However, these methods often operate as black-box...",
-      "href": "https://arxiv.org/abs/2609.10025",
-      "publishedAt": "2026-09-10"
+      "title": "Low-Complexity Multi-Channel Target Speaker Extraction on Hearables with Seamless Speaker Enrollment",
+      "description": "In noisy-reverberant conditions with multiple concurrent speakers, multi-channel target speaker extraction (MC-TSE) can be designed to enable a selective hearing experience on hearable...",
+      "href": "https://arxiv.org/abs/2612.18019",
+      "publishedAt": "2026-12-14"
     }
   ]
 }
