@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-14T09:30:57.381Z",
+  "updatedAt": "2026-12-21T00:24:18.718Z",
   "items": [
     {
       "id": "hugging-face",
       "source": "Hugging Face Papers",
       "topic": "Machine-learning research",
-      "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
-      "description": "B-MEM grounds skill use in an explicit natural-language belief state to assess and adapt retrieved skills, improving LLM agent reliability and efficiency across inference, reinforcement...",
-      "href": "https://huggingface.co/papers/2612.16400",
-      "publishedAt": "2026-12-11"
+      "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+      "description": "Voice AI call systems are rapidly transforming from scripted interactive voice response menus to smarter systems that can hold human-like conversations. They are getting widely adopted in...",
+      "href": "https://huggingface.co/papers/2612.28106",
+      "publishedAt": "2026-12-18"
     },
     {
       "id": "pytorch",
@@ -23,10 +23,10 @@
       "id": "github",
       "source": "GitHub Blog",
       "topic": "Software engineering",
-      "title": "Update on the May 2026 GitHub security incident",
-      "description": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing. The post Update on the May 2026 GitHub security incident appeared...",
-      "href": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-      "publishedAt": "2026-12-10"
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "description": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
+      "href": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "publishedAt": "2026-12-18"
     },
     {
       "id": "arxiv",
