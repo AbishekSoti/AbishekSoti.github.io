@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ProjectCard } from "../components/ProjectCard.jsx";
-import { projectCategories, projects } from "../data/projects.js";
+import { getFeaturedProjects, projectCategories, projects } from "../data/projects.js";
+
+const orderedProjects = [...getFeaturedProjects(), ...projects.filter((project) => !project.featured)];
 
 export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const visibleProjects = useMemo(() => {
-    if (activeCategory === "all") return projects;
-    return projects.filter((project) => project.categories.includes(activeCategory));
+    if (activeCategory === "all") return orderedProjects;
+    return orderedProjects.filter((project) => project.categories.includes(activeCategory));
   }, [activeCategory]);
 
   return (
@@ -18,12 +20,10 @@ export function ProjectsPage() {
           Home
         </a>
         <div className="section-heading projects-page-heading">
-          <p className="eyebrow">Projects</p>
-          <h1>Engineering breadth across audio, vision, edge AI and software.</h1>
+          <h1>Projects</h1>
           <p>
-            A selection of work across physical signals, deep learning, embedded
-            systems and deployable software. Open a case study for the decisions,
-            workflow and verified outcomes behind each project.
+            Machine learning and software projects across acoustic classification,
+            Raspberry Pi inference, computer vision and document retrieval.
           </p>
         </div>
         <div className="filter-chips" aria-label="Project categories">
@@ -32,6 +32,7 @@ export function ProjectsPage() {
               className={activeCategory === category.value ? "active" : undefined}
               key={category.value}
               type="button"
+              aria-pressed={activeCategory === category.value}
               onClick={() => setActiveCategory(category.value)}
             >
               {category.label}

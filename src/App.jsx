@@ -21,7 +21,12 @@ const routes = {
   "/contact": ContactPage,
 };
 
+function normalizePath(pathname) {
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
 function resolveRoute(pathname) {
+  pathname = normalizePath(pathname);
   if (Object.hasOwn(routes, pathname)) {
     return { Page: routes[pathname], props: {} };
   }
@@ -55,7 +60,7 @@ function setMetaContent(selector, value) {
 }
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(window.location.pathname));
   const [theme, setTheme] = useState(getInitialTheme);
   const { Page, props } = resolveRoute(currentPath);
   const metadata = props.project
@@ -86,7 +91,7 @@ export default function App() {
   }, [currentPath, metadata.description, metadata.title]);
 
   useEffect(() => {
-    const handlePopState = () => setCurrentPath(window.location.pathname);
+    const handlePopState = () => setCurrentPath(normalizePath(window.location.pathname));
 
     const handleLinkClick = (event) => {
       const link = event.target.closest("a");
@@ -95,18 +100,20 @@ export default function App() {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       const url = new URL(link.href, window.location.origin);
-      const isHashOnly = url.pathname === window.location.pathname && url.hash;
+      const nextPath = normalizePath(url.pathname);
+      const currentLocationPath = normalizePath(window.location.pathname);
+      const isHashOnly = nextPath === currentLocationPath && url.hash;
       if (isHashOnly || !isInternalRoute(url)) return;
 
       event.preventDefault();
-      if (url.pathname !== window.location.pathname) {
+      if (nextPath !== currentLocationPath) {
         const destination = url.pathname + url.search + url.hash;
         const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth";
 
         window.history.pushState({}, "", destination);
-        setCurrentPath(url.pathname);
+        setCurrentPath(nextPath);
 
         if (url.hash) {
           window.requestAnimationFrame(() => {

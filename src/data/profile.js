@@ -1,22 +1,22 @@
 export const profile = {
   name: "Abishek Soti",
-  role: "Software Engineer · ML Engineer · MPhil Researcher",
+  role: "Software Engineer · ML Engineer · PhD Researcher",
   location: "Sydney, Australia",
   email: null,
   githubUrl: "https://github.com/AbishekSoti",
   linkedinUrl: "https://www.linkedin.com/in/abisheksoti",
-  scholarUrl: null,
+  scholarUrl: "https://scholar.google.com/citations?user=HF4dEmSb_SQC",
   resumeUrl: "/abishek-soti-resume.pdf",
-  headline: "I build software and machine-learning systems for signals, sensors and edge devices.",
+  headline: "I build ML systems that run on real hardware.",
   summary:
-    "Electrical engineering is the foundation. My work spans underwater acoustics, event-based vision and embedded inference, from careful evaluation through to deployment.",
+    "I work across audio, vision and software. My PhD research asks how models trained on sensor data perform on unseen recordings and what it takes to run them on low-power devices.",
   education: [
     {
-      degree: "Master of Philosophy - Machine Learning / Embedded AI",
+      degree: "Doctor of Philosophy (PhD)",
       institution: "Western Sydney University",
-      period: "Current",
+      period: "Expected late 2028",
       details:
-        "Research focus: underwater acoustic classification, event cameras, neuromorphic sensing, embedded AI, and practical ML deployment.",
+        "Machine learning and signal processing. Awarded a competitive graduate research scholarship covering tuition and a living stipend.",
     },
     {
       degree: "Bachelor of Engineering (Honours) in Electrical Engineering",
@@ -28,25 +28,32 @@ export const profile = {
   ],
   experience: [
     {
-      role: "MPhil Researcher - Machine Learning / Embedded AI",
+      role: "Doctoral Researcher - Machine Learning and Signal Processing",
       organization: "Western Sydney University / ICNS / MARCS",
-      period: "Current",
+      period: "Research since Aug 2025",
       summary:
-        "Researching efficient ML approaches for acoustic classification and embedded deployment, with a focus on evaluation, edge feasibility and reproducible research workflows.",
+        "Built a reproducible Python training and evaluation pipeline for three acoustic datasets. Developed compact classifiers and profiled complete inference pipelines on Raspberry Pi.",
     },
     {
       role: "Research Assistant - Event Cameras and Neuromorphic Sensing",
       organization: "International Centre for Neuromorphic Systems, MARCS",
-      period: "2024 - Present",
+      period: "Sep 2024 - Present",
       summary:
-        "Worked with Prophesee event cameras, event-stream processing, sensor characterisation, Arduino-controlled experiments, and Python pipelines for neuromorphic data workflows.",
+        "Built a controlled lighting rig for Prophesee event cameras and a Python workflow for live acquisition, offline playback and pixel-level characterisation.",
     },
     {
-      role: "Research Publication Experience",
-      organization: "IEEE co-authored paper",
-      period: "2025",
+      role: "Winter Research Scholar - Event Stream Compression",
+      organization: "Western Sydney University",
+      period: "Apr 2025 - Nov 2025",
       summary:
-        "Co-authored an IEEE paper and developed experience preparing research outputs for technical audiences.",
+        "Benchmarked lossless compression and throughput on roughly 400 MB of event-camera data, reaching up to 5.4× compression.",
+    },
+    {
+      role: "Student Engineer",
+      organization: "IXOM",
+      period: "Feb 2024 - Jun 2024",
+      summary:
+        "Updated electrical drawings and evaluated replacement components for compatibility, procurement cost and installation time.",
     },
   ],
 };

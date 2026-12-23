@@ -26,7 +26,8 @@ export const skillGroups = [
       "Custom PyTorch training and evaluation workflows",
       "Transfer learning with EfficientNet architectures",
       "Vision Transformer and patch-based experiments",
-      "Ablation-style model and representation comparison",
+      "Masked autoencoder pretraining and knowledge distillation",
+      "Grouped cross-validation, multi-seed experiments and ablations",
       "Inference pipeline design and reproducible model loading",
       "Benchmarking across quality and efficiency constraints",
     ],
@@ -70,7 +71,7 @@ export const skillGroups = [
       "Connecting inference with the hardware, operating-system and resource constraints that determine whether a model is practical.",
     skills: [
       "Raspberry Pi Linux inference deployment",
-      "CPU and memory resource monitoring",
+      "End-to-end latency, power, CPU and memory profiling",
       "SSH-based device development workflows",
       "Arduino sensor and experiment integration",
       "BME280 environmental sensing and control logic",
@@ -93,7 +94,7 @@ export const skillGroups = [
       "Structuring the software around experiments and inference so failures are visible, behaviour is repeatable and components remain maintainable.",
     skills: [
       "Modular Python project structure",
-      "Logging and exception-handling strategy",
+      "FastAPI services and Docker Compose deployment",
       "NumPy and pandas data pipelines",
       "SQLite-backed utilities and persistence",
       "Multithreading, multiprocessing and memory-aware processing",
@@ -101,8 +102,8 @@ export const skillGroups = [
     ],
     evidence: [
       {
-        label: "Browse software projects",
-        href: "/projects",
+        label: "Document retrieval service",
+        href: "/projects/document-retrieval-service",
       },
     ],
   },

@@ -71,12 +71,12 @@ function ContactLinks({ includeResume = false }) {
 export function Contact({ page = false }) {
   const Heading = page ? "h1" : "h2";
   const heading = page
-    ? "Bring me the problem, the signal and the constraints."
-    : "Looking for an engineer who connects model performance to the system around it?";
+    ? "Contact & resume"
+    : "Get in touch";
 
   const description = page
-    ? "For engineering roles, research collaboration or a thoughtful technical conversation, LinkedIn is the most direct way to reach me. My current resume is available alongside it."
-    : "I am open to software engineering, machine learning engineering and research engineering conversations across underwater acoustics, computer vision, neuromorphic sensing and embedded inference. LinkedIn is the most direct public contact path.";
+    ? "Reach me on LinkedIn for machine learning and software engineering roles or research collaborations."
+    : "I’m open to conversations about ML engineering, software roles and research collaboration. LinkedIn is the best way to reach me.";
 
   return (
     <section
@@ -98,8 +98,7 @@ export function Contact({ page = false }) {
           <section className="inline-resume" id="resume" aria-labelledby="resume-heading">
             <div className="inline-resume-heading">
               <div>
-                <p className="eyebrow">Resume</p>
-                <h2 id="resume-heading">Current resume</h2>
+                <h2 id="resume-heading">One-page resume</h2>
               </div>
               <a className="button ghost" href={profile.resumeUrl} download>
                 <Download size={18} />

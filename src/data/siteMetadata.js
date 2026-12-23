@@ -3,7 +3,7 @@ export const siteUrl = "https://abisheksoti.github.io";
 export const defaultMetadata = {
   title: "Abishek Soti | Software Engineer & ML Engineer",
   description:
-    "Software and machine-learning engineering across acoustic ML, computer vision, neuromorphic sensing and embedded inference.",
+    "Abishek Soti is a software engineer, ML engineer and PhD researcher working on efficient machine learning for audio, vision and low-power devices.",
 };
 
 export const routeMetadata = {
@@ -11,12 +11,12 @@ export const routeMetadata = {
   "/about": {
     title: "About | Abishek Soti",
     description:
-      "Engineering background and research experience across software, machine learning, signals, sensors and embedded systems.",
+      "Abishek Soti's doctoral research, neuromorphic sensing experience and electrical engineering background at Western Sydney University.",
   },
   "/projects": {
     title: "Projects | Abishek Soti",
     description:
-      "Case studies across underwater acoustic classification, computer vision, neuromorphic sensing, embedded AI and software engineering.",
+      "Project case studies on Raspberry Pi inference, recording-held-out acoustic ML, computer vision and a containerised document retrieval service.",
   },
   "/contact": {
     title: "Contact & Resume | Abishek Soti",

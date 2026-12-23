@@ -2,7 +2,7 @@
 
 Public portfolio for [abisheksoti.github.io](https://abisheksoti.github.io).
 
-Abishek Soti is a Software Engineer and Machine Learning Engineer working across acoustic ML, computer vision, neuromorphic sensing, embedded inference and research engineering.
+Abishek Soti is a software engineer, machine learning engineer and PhD researcher working on efficient ML, acoustic classification, computer vision and deployment on low-power hardware.
 
 ## Stack
 
@@ -13,12 +13,11 @@ Abishek Soti is a Software Engineer and Machine Learning Engineer working across
 
 ## Routes
 
-- `/` - Current work, completed case studies, reading shelf and research radar
+- `/` - Current research, selected work, publications, reading shelf and research radar
+- `/about` - Research, engineering experience and education
 - `/projects` - Filterable engineering portfolio
 - `/contact` - Public contact links and embedded resume
 - `/projects/:slug` - Project case studies
-
-The fuller About, Approach and Capabilities pages remain in source but are intentionally excluded from public navigation and builds for now.
 
 ## Local Development
 
@@ -36,6 +35,10 @@ npm run check
 ```
 
 This runs the public-safety scan and production build. The generated site is written to `dist/`, including static route entry points and a custom `404.html` for GitHub Pages.
+
+To regenerate the public one-page resume, run `python3 scripts/build-resume.py`
+in an environment with ReportLab installed. The site serves the resulting PDF
+from `public/abishek-soti-resume.pdf`.
 
 ## Deployment
 

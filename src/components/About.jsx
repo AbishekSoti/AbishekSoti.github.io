@@ -5,23 +5,22 @@ export function About() {
     <section className="section-band" id="about">
       <div className="section-inner split-section">
         <div>
-          <p className="eyebrow">About</p>
-          <h2>From electrical signals to learning systems.</h2>
+          <h1>About</h1>
         </div>
         <div className="body-copy">
           <p>
-            A circuit, sensor or recording always has a physical story behind its
-            data. My electrical engineering background shapes how I approach machine
-            learning: understand that story, preserve the useful structure and choose
-            the simplest system that can make the right decision.
+            I am a software and machine learning engineer with a background in
+            electrical engineering. I have deployed ML on Raspberry Pi and
+            Hugging Face Spaces, and built a document retrieval service with
+            FastAPI and Docker Compose.
           </p>
           <p>
-            I am currently completing an MPhil in Machine Learning / Embedded AI
-            at Western Sydney University, where acoustic classification,
-            event-based vision and embedded inference provide the test ground for
-            that approach.
+            At Western Sydney University, my PhD focuses on learning from
+            unlabelled sensor data, evaluating models on unseen recordings and
+            deploying them on low-power hardware.
           </p>
           <p className="location">{profile.location}</p>
+          <a className="text-link" href="/#publications">Publications &amp; preprints</a>
         </div>
       </div>
       <div className="section-inner timeline-grid">

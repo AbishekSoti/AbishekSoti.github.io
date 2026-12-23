@@ -10,8 +10,7 @@ export function ProjectsPreview() {
       <div className="section-inner">
         <div className="showcase-heading">
           <div>
-            <p className="eyebrow">Selected completed work</p>
-            <h2>Systems built around real constraints.</h2>
+            <h2>Selected work</h2>
           </div>
           <a className="text-link" href="/projects">
             All projects
@@ -19,7 +18,7 @@ export function ProjectsPreview() {
           </a>
         </div>
         <div className="work-index">
-          {previewProjects.map((project, index) => (
+          {previewProjects.map((project) => (
             <a
               className="work-entry"
               href={"/projects/" + project.slug}
@@ -30,7 +29,6 @@ export function ProjectsPreview() {
               </div>
               <div className="work-entry-copy">
                 <div className="work-entry-meta">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <span>{project.category}</span>
                 </div>
                 <h3>{project.title}</h3>

@@ -413,10 +413,6 @@ p {
   text-transform: uppercase;
 }
 
-.current-work-meta span:first-child {
-  color: var(--subtle);
-}
-
 .current-work-item h3 {
   max-width: 700px;
   font-size: 1.75rem;
@@ -613,10 +609,6 @@ p {
   text-transform: uppercase;
 }
 
-.work-entry-meta span:first-child {
-  color: var(--subtle);
-}
-
 .work-entry-copy h3 {
   max-width: 620px;
   font-size: 2rem;
@@ -678,6 +670,39 @@ p {
 .work-entry .work-link {
   margin-top: 24px;
   font-size: 0.9rem;
+}
+
+.publication-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.publication-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
+.publication-list a:hover {
+  color: var(--accent-strong);
+}
+
+.publication-list svg {
+  flex: none;
+  color: var(--accent-strong);
+}
+
+.publication-status {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .reading-band {
@@ -1527,7 +1552,7 @@ p {
 
 .inline-resume {
   min-width: 0;
-  scroll-margin-top: 86px;
+  scroll-margin-top: 108px;
 }
 
 .inline-resume-heading {
@@ -1536,10 +1561,6 @@ p {
   justify-content: space-between;
   gap: 18px;
   margin-bottom: 16px;
-}
-
-.inline-resume-heading .eyebrow {
-  margin-bottom: 7px;
 }
 
 .inline-resume-heading h2 {

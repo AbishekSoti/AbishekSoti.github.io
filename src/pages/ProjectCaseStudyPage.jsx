@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, Github } from "lucide-react";
 import { ProjectVisual, ProjectVisualCredits } from "../components/ProjectVisual.jsx";
 import { isRealUrl } from "../data/projects.js";
 
@@ -66,6 +66,12 @@ export function ProjectCaseStudyPage({ project }) {
             <p>{project.tags.join(" · ")}</p>
           </div>
           <div className="button-row">
+            <ExternalButton href={project.links.publication} icon={BookOpen}>
+              Read paper
+            </ExternalButton>
+            <ExternalButton href={project.links.notebook} icon={ExternalLink}>
+              View notebook
+            </ExternalButton>
             <ExternalButton href={project.links.demo} icon={ExternalLink}>
               Live demo
             </ExternalButton>
@@ -84,21 +90,29 @@ export function ProjectCaseStudyPage({ project }) {
           <Section title="System delivered">
             <p>{project.built}</p>
           </Section>
-          <Section title="Approach">
-            <BulletList items={study?.approach} />
-          </Section>
-          <Section title="Architecture / workflow">
-            <p>{study?.architecture}</p>
-          </Section>
+          {study?.approach?.length > 0 && (
+            <Section title="Approach">
+              <BulletList items={study.approach} />
+            </Section>
+          )}
+          {study?.architecture && (
+            <Section title="Architecture / workflow">
+              <p>{study.architecture}</p>
+            </Section>
+          )}
           <Section title="Verified result">
             <p>{study?.results || project.outcome}</p>
           </Section>
-          <Section title="Engineering decisions">
-            <BulletList items={study?.decisions} />
-          </Section>
-          <Section title="Limitations">
-            <BulletList items={study?.limitations} />
-          </Section>
+          {study?.decisions?.length > 0 && (
+            <Section title="Engineering decisions">
+              <BulletList items={study.decisions} />
+            </Section>
+          )}
+          {study?.limitations?.length > 0 && (
+            <Section title="Limitations">
+              <BulletList items={study.limitations} />
+            </Section>
+          )}
         </div>
       </div>
     </section>

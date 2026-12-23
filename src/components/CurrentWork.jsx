@@ -10,19 +10,13 @@ export function CurrentWork() {
     >
       <div className="section-inner current-work-layout">
         <header className="current-work-intro">
-          <p className="eyebrow">In progress</p>
-          <h2 id="current-work-heading">Work in motion.</h2>
-          <p>
-            Active research is shown separately from completed results. Claims
-            move into case studies only when the evidence is ready.
-          </p>
+          <h2 id="current-work-heading">Current research</h2>
         </header>
 
         <div className="current-work-list">
-          {currentWork.map((project, index) => (
+          {currentWork.map((project) => (
             <article className="current-work-item" key={project.id}>
               <div className="current-work-meta">
-                <span>{String(index + 1).padStart(2, "0")}</span>
                 <span>{project.status}</span>
               </div>
               <h3>{project.title}</h3>

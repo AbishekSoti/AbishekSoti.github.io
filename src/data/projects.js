@@ -1,3 +1,5 @@
+import { embeddedPaper, generalisationPaper } from "./publications.js";
+
 export const projectCategories = [
   { label: "All", value: "all" },
   { label: "Audio ML", value: "audio-ml" },
@@ -33,45 +35,43 @@ export const projects = [
     },
     categories: ["audio-ml", "edge-ai", "software"],
     featured: true,
-    featuredOrder: 1,
+    featuredOrder: 2,
     homepage: {
-      statement: "A compact model can be the stronger engineering choice.",
+      statement: "72.26% test macro-F1 on DeepShip with a 157K-parameter CNN.",
       summary:
-        "Built an end-to-end acoustic classification workflow around representation design, careful evaluation and an efficiency-first model choice.",
-      proof: ["Approximately 99.1% accuracy", "Compact two-layer CNN", "Deployment-aware design"],
+        "Split recordings before creating clips to measure how well the classifier generalises to audio it has never heard.",
+      proof: ["47.2 hours of audio", "Recording-held-out test set"],
     },
     problem:
       "Underwater acoustic classification needs reliable models that distinguish vessel signatures while remaining efficient enough for realistic deployment constraints.",
     built:
-      "Built an end-to-end audio ML workflow covering acoustic feature engineering, compact deep-learning models, benchmark evaluation, classical ML baselines and deployment-aware model selection.",
+      "Built a Python training and evaluation pipeline with recording-overlap checks, reproducible splits and comparisons across six signal representations.",
     contribution:
-      "Owned the practical ML workflow: preprocessing, acoustic representation experiments, model comparison, benchmark evaluation and result interpretation.",
+      "Audited ShipsEar for possible recording overlap and designed a recording-held-out DeepShip evaluation. Compared compact CNNs, Transformers and classical baselines.",
     outcome:
-      "Achieved approximately 99.1% classification accuracy on ShipsEar with a compact two-layer CNN, showing that targeted acoustic tasks do not always require very large backbones.",
-    tags: ["Python", "PyTorch", "ShipsEar", "STFT", "CNNs", "Transformers", "Classical ML", "Evaluation"],
+      "A 157K-parameter CNN reached 72.26% test macro-F1 on DeepShip. An 11.17M-parameter ResNet-18 showed no validation improvement in the matched comparison.",
+    tags: ["Python", "PyTorch", "ShipsEar", "DeepShip", "Signal Processing", "Grouped Evaluation"],
     links: {
       demo: null,
       code: null,
-      publication: null,
+      publication: generalisationPaper.href,
     },
     caseStudy: {
       overview:
-        "A research-engineering project for classifying underwater vessel audio with a focus on efficient model design, reproducible evaluation and deployment-aware thinking.",
+        "How well does an underwater acoustic classifier work on recordings it has never seen? This study compares compact and larger models under a recording-held-out protocol.",
       approach: [
-        "Prepared audio ML pipelines around feature extraction, training and evaluation.",
-        "Compared compact neural models, acoustic representations and broader ML baselines.",
-        "Framed model quality together with deployability, generalisation risk and resource-aware model design.",
+        "Split 47.2 hours of DeepShip audio by recording before segmentation.",
+        "Compared six signal representations across CNNs, Transformers and classical models.",
       ],
       architecture:
-        "Audio input -> preprocessing and features -> model comparison -> evaluation -> deployment-readiness review.",
+        "Recording-level partitioning, followed by clip extraction, feature computation, training and held-out evaluation.",
       results:
-        "Verified public result: approximately 99.1% ShipsEar classification accuracy using a compact two-layer CNN, presented as evidence that targeted acoustic classifiers can be accurate without oversized backbones when the representation and evaluation workflow are carefully designed.",
+        "The 157K-parameter CNN reached 72.26% test macro-F1 on DeepShip. The 11.17M-parameter ResNet-18 showed no validation improvement under matched conditions.",
       decisions: [
-        "Prioritised compact model design for targeted acoustic classification.",
-        "Framed accuracy together with efficiency and deployment practicality.",
+        "Used grouped evaluation to keep clips from the same recording together.",
       ],
       limitations: [
-        "Detailed methods and experimental settings remain publication-sensitive while the associated research is in progress.",
+        "The two-layer CNN averaged 99.14% macro-F1 across five seeds on the supplied ShipsEar split. Possible recording overlap limits what that figure says about unseen recordings.",
       ],
     },
   },
@@ -99,8 +99,6 @@ export const projects = [
       ],
     },
     categories: ["neuromorphic", "computer-vision", "edge-ai", "software"],
-    featured: true,
-    featuredOrder: 2,
     homepage: {
       statement: "Vision systems that respond to change, not redundant frames.",
       summary:
@@ -109,11 +107,11 @@ export const projects = [
     problem:
       "Event cameras produce asynchronous data that needs specialised tooling for sensor characterisation, event processing and deployment-aware analysis.",
     built:
-      "Built research workflows with event cameras, sensor characterisation, asynchronous event processing, Python pipelines, Faery integration, Arduino-controlled experiments and event-camera data compression work.",
+      "Built a Prophesee test rig with Arduino-controlled lighting and a Python workflow for live acquisition and offline playback.",
     contribution:
-      "Contributed to experiment control, data processing, event-stream analysis and compression-oriented workflows for neuromorphic sensing.",
+      "Analysed event timing, pixel position and polarity to identify pixels with excessive activity or weak responses to changing illumination.",
     outcome:
-      "Supported repeatable research workflows around event-camera reliability, compression and embedded feasibility.",
+      "Enabled repeatable pixel-level characterisation under controlled changes in lighting.",
     tags: ["Event Cameras", "Prophesee", "Faery", "Python", "Arduino", "Compression", "Raspberry Pi"],
     links: {
       demo: null,
@@ -192,14 +190,14 @@ export const projects = [
     featured: true,
     featuredOrder: 3,
     homepage: {
-      statement: "Training was only half the job.",
+      statement: "From a custom Vision Transformer to a hosted image classifier.",
       summary:
-        "Compared EfficientNetB2 and Vision Transformer approaches, then shaped the selected model into a reproducible, user-facing inference workflow.",
+        "Implemented a Vision Transformer in PyTorch, compared it with EfficientNet-B2 and deployed the smaller model on Hugging Face Spaces.",
     },
     problem:
       "Image-classification projects should show more than notebook accuracy: they should compare models, support reproducible inference and provide a usable demo.",
     built:
-      "Trained and compared EfficientNetB2 and Vision Transformer image-classification models using PyTorch, then deployed an interactive inference demo on Hugging Face Spaces.",
+      "Implemented a Vision Transformer from scratch in PyTorch, benchmarked it against EfficientNet-B2 and deployed the smaller model to Hugging Face Spaces.",
     contribution:
       "Built the model training, evaluation and deployment workflow as a user-facing computer vision portfolio project.",
     outcome:
@@ -208,6 +206,7 @@ export const projects = [
     links: {
       demo: null,
       code: null,
+      notebook: "https://colab.research.google.com/drive/1LbqhOxNBCYqbtpta0beVU3dticSxIOUj?usp=sharing",
       publication: null,
     },
     caseStudy: {
@@ -221,7 +220,7 @@ export const projects = [
       architecture:
         "Image input -> preprocessing -> selected PyTorch model -> inference output -> Hugging Face Spaces interface.",
       results:
-        "The public case study focuses on architecture comparison and the deployment workflow; no benchmark metric is claimed here.",
+        "The deployed classifier accepts images for interactive inference. The linked notebook documents the model comparison.",
       decisions: [
         "Presented both transfer learning and transformer-based model comparison.",
         "Used deployment as evidence of end-to-end ML workflow capability.",
@@ -236,20 +235,50 @@ export const projects = [
     image: "/assets/project-images/raspberry-pi.png",
     imageAlt: "Raspberry Pi single-board computer",
     categories: ["edge-ai", "software"],
+    featured: true,
+    featuredOrder: 1,
     homepage: {
-      statement: "Inference has to work on the device, not only in the notebook.",
+      statement: "349 ms median processing time for a five-second audio clip.",
       summary:
-        "Deployed an inference-oriented ML workflow on Raspberry Pi Linux and evaluated it against practical device constraints.",
+        "Benchmarked six classifiers from raw audio to prediction on Raspberry Pi 5, then ported the selected pipeline to a Pi Zero 2 W.",
+      proof: ["1.17 W measured during inference", "IEEE ISCAS 2027 presentation accepted"],
     },
     problem:
-      "ML models need to be tested against real device constraints before they can be taken seriously for embedded AI use cases.",
+      "A low-power device must process incoming audio on time. Model selection depends on preprocessing cost, inference latency and power draw.",
     built:
-      "Deployed an inference-oriented ML workflow on Raspberry Pi Linux, connecting model execution with practical device constraints.",
+      "Built a shared audio-to-prediction pipeline for six classifiers on Raspberry Pi 5 and ported the selected SVM pipeline to Raspberry Pi Zero 2 W.",
     contribution:
-      "Worked on repeatable device setup, SSH-based development and deployment-aware inference testing.",
+      "Profiled end-to-end latency and resource use, then measured inference and idle power on the smaller board.",
     outcome:
-      "Shows edge AI readiness and practical Linux development experience.",
-    tags: ["Raspberry Pi", "Embedded AI", "Linux", "SSH", "Inference", "Python"],
+      "On Pi 5, the SVM reduced median latency from 120.7 to 28.1 ms (76.7%) with a 0.31 percentage-point drop in ShipsEar macro-F1 on the supplied split. On Pi Zero 2 W, median latency was 349 ms per five-second clip at 1.17 W during inference and 0.55 W at idle.",
+    tags: ["Raspberry Pi 5", "Pi Zero 2 W", "Python", "Linux", "Latency Profiling", "Power Measurement"],
+    links: { demo: null, code: null, publication: embeddedPaper.href },
+    caseStudy: {
+      overview:
+        "A first-author study of end-to-end acoustic inference on two Raspberry Pi boards, accepted for presentation at IEEE ISCAS 2027.",
+      decisions: [
+        "Measured from raw audio to prediction so feature extraction counted in each model's latency.",
+        "Selected the SVM for its latency and macro-F1 trade-off on the target hardware.",
+      ],
+      limitations: [
+        "Classification metrics use the supplied ShipsEar split. The device benchmark measures processing of five-second clips.",
+      ],
+    },
+  },
+  {
+    slug: "document-retrieval-service",
+    title: "Document Retrieval Service",
+    category: "Software",
+    categories: ["software"],
+    problem:
+      "Document search and structured responses need a service that can keep retrieval and tool calls separate from the API layer.",
+    built:
+      "Built a retrieval-augmented generation service with FastAPI for semantic search and structured responses.",
+    contribution:
+      "Separated retrieval and tool calls from the API and deployed the services together with Docker Compose.",
+    outcome:
+      "Packaged an end-to-end retrieval workflow as a containerised service.",
+    tags: ["Python", "FastAPI", "Docker Compose", "Semantic Search", "RAG"],
     links: { demo: null, code: null, publication: null },
   },
   {
@@ -280,11 +309,11 @@ export const projects = [
     problem:
       "Event-based sensors can generate data streams that require efficient representation for analysis and embedded feasibility.",
     built:
-      "Worked on event-camera data compression concepts as part of neuromorphic sensing research workflows.",
+      "Benchmarked LZ4, zlib, bzip2 and LZMA on roughly 400 MB of event-camera data.",
     contribution:
-      "Supported compression-oriented analysis for efficient event-stream representation.",
+      "Measured compression ratio and throughput to compare storage and transmission trade-offs.",
     outcome:
-      "Demonstrates interest in efficient data handling for event-based vision systems.",
+      "Reached up to 5.4× lossless compression in the benchmark.",
     tags: ["Event Cameras", "Compression", "Neuromorphic", "Python"],
     links: { demo: null, code: null, publication: null },
   },
@@ -337,7 +366,7 @@ export const projects = [
     built:
       "Built an Arduino and BME280-based payload separation system using sensor readings and embedded control logic.",
     contribution:
-      "Worked on the embedded sensing workflow, control behaviour and reliability-oriented system design.",
+      "Stored controller state in non-volatile memory and tested recovery from power interruptions during the release sequence.",
     outcome:
       "Shows practical embedded systems experience that supports later edge AI deployment work.",
     tags: ["Arduino", "BME280", "Embedded Systems", "Sensors", "Control Logic"],
@@ -385,26 +414,36 @@ export const currentWork = [
   {
     id: "underwater-sound-source-classification",
     status: "Research in progress",
-    title: "Underwater Sound Source Classification",
+    title: "Learning from unlabelled underwater recordings",
     statement:
-      "Developing efficient acoustic classifiers that turn spectro-temporal structure into reliable source decisions.",
+      "Training masked autoencoders to learn acoustic features from unlabelled audio.",
     update:
-      "This work extends the ShipsEar study through compact architectures, representation design and disciplined evaluation. Publication-sensitive methods remain private.",
-    areas: ["Acoustic ML", "Signal Processing", "Compact Models"],
+      "Testing whether better spectrogram reconstruction leads to better classification on new recordings.",
+    areas: ["Self-supervised learning", "Acoustic ML"],
     href: "/projects/underwater-acoustic-vessel-classification",
-    linkLabel: "See the established ShipsEar result",
+    linkLabel: "Read the recording-held-out study",
   },
   {
     id: "knowledge-distillation",
     status: "Active model research",
     title: "Knowledge Distillation for Efficient Inference",
     statement:
-      "Investigating how capable teacher models can guide smaller networks built for deployment-constrained systems.",
+      "Testing whether predictions from an audio Transformer can improve smaller CNNs.",
     update:
-      "Current work examines distillation objectives, student architecture choices and the trade-off between predictive quality and inference cost.",
-    areas: ["Knowledge Distillation", "Deep Learning", "Efficient Inference"],
+      "Checking how well the teacher generalises to unseen recordings before using its predictions for training.",
+    areas: ["Knowledge distillation", "Model evaluation"],
     href: null,
     linkLabel: null,
+  },
+  {
+    id: "distance-aware-detection",
+    status: "Research in progress",
+    title: "Vessel detection at different distances",
+    statement:
+      "Studying how vessel distance affects underwater acoustic detection and classification.",
+    update:
+      "Evaluating how performance changes across distance ranges and on vessels held out of training.",
+    areas: ["Acoustic detection", "Vessel-held-out evaluation"],
   },
 ];
 
