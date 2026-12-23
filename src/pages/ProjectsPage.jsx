@@ -1,16 +1,16 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { ProjectCard } from "../components/ProjectCard.jsx";
-import { getFeaturedProjects, projectCategories, projects } from "../data/projects.js";
+import { ResearchProject } from "../components/ProjectsPreview.jsx";
+import { getProjectGroups, projectCategories } from "../data/projects.js";
 
-const orderedProjects = [...getFeaturedProjects(), ...projects.filter((project) => !project.featured)];
+const projectGroups = getProjectGroups();
 
 export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const visibleProjects = useMemo(() => {
-    if (activeCategory === "all") return orderedProjects;
-    return orderedProjects.filter((project) => project.categories.includes(activeCategory));
-  }, [activeCategory]);
+  const isVisible = (project) => activeCategory === "all" || project.categories.includes(activeCategory);
+  const research = projectGroups.research.filter(isVisible);
+  const other = projectGroups.other.filter(isVisible);
 
   return (
     <section className="section-band page-hero">
@@ -21,10 +21,6 @@ export function ProjectsPage() {
         </a>
         <div className="section-heading projects-page-heading">
           <h1>Projects</h1>
-          <p>
-            Machine learning and software projects across acoustic classification,
-            Raspberry Pi inference, computer vision and document retrieval.
-          </p>
         </div>
         <div className="filter-chips" aria-label="Project categories">
           {projectCategories.map((category) => (
@@ -39,11 +35,26 @@ export function ProjectsPage() {
             </button>
           ))}
         </div>
-        <div className="project-list">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} variant="wide" />
-          ))}
-        </div>
+        {research.length > 0 && (
+          <section className="project-group" aria-labelledby="research-projects-heading">
+            <h2 id="research-projects-heading">Projects with papers</h2>
+            <div className="work-index">
+              {research.map((project) => (
+                <ResearchProject key={project.slug} project={project} />
+              ))}
+            </div>
+          </section>
+        )}
+        {other.length > 0 && (
+          <section className="project-group" aria-labelledby="other-projects-heading">
+            <h2 id="other-projects-heading">Other projects</h2>
+            <div className="project-list">
+              {other.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </section>
   );

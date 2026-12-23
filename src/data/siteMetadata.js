@@ -3,7 +3,7 @@ export const siteUrl = "https://abisheksoti.github.io";
 export const defaultMetadata = {
   title: "Abishek Soti | Software Engineer & ML Engineer",
   description:
-    "Abishek Soti is a software engineer, ML engineer and PhD researcher working on efficient machine learning for audio, vision and low-power devices.",
+    "Abishek Soti is a machine learning and software engineer with experience in model development, evaluation, and deployment across embedded, web, and API-based systems.",
 };
 
 export const routeMetadata = {

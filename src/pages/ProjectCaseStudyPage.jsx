@@ -45,7 +45,7 @@ export function ProjectCaseStudyPage({ project }) {
           Projects
         </a>
         <article className="case-hero">
-          {project.image || project.visual?.images?.length ? (
+          {project.image || project.visual ? (
             <figure
               className={
                 "case-visual" +

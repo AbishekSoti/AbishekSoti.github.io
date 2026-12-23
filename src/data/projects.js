@@ -14,34 +14,29 @@ export const projects = [
     slug: "underwater-acoustic-vessel-classification",
     title: "Underwater Acoustic Vessel Classification",
     category: "Audio ML",
-    image: "/assets/project-images/shipsear-vessels-spectrograms.png",
-    imageAlt: "Reference grid pairing ShipsEar vessel classes with their spectrograms",
     visual: {
-      variant: "research-figure",
-      images: [
-        {
-          src: "/assets/project-images/shipsear-vessels-spectrograms.png",
-          alt: "Reference grid pairing ShipsEar passenger ferries, tugboats and other vessels with acoustic spectrograms",
-        },
-      ],
+      variant: "benchmark",
+      benchmark: {
+        title: "DeepShip test macro-F1",
+        note: "Evaluation on unseen recordings",
+        scores: [
+          { label: "Mel spectrogram", value: 72.26 },
+          { label: "STFT", value: 71.29 },
+          { label: "MFCC", value: 67.35 },
+          { label: "CQT", value: 64.02 },
+        ],
+      },
       credits: [
         {
-          name: "ShipsEar class reference, Yuan et al.",
-          href: "https://www.mdpi.com/2077-1312/7/11/380",
-          license: "CC BY 4.0",
-          licenseHref: "https://creativecommons.org/licenses/by/4.0/",
+          name: "Selected CNN results from Table 3, Towards Deployable Underwater Vessel Classification",
+          href: "https://arxiv.org/html/2609.29179v1#S3.T3",
         },
       ],
     },
     categories: ["audio-ml", "edge-ai", "software"],
-    featured: true,
-    featuredOrder: 2,
-    homepage: {
-      statement: "72.26% test macro-F1 on DeepShip with a 157K-parameter CNN.",
-      summary:
-        "Split recordings before creating clips to measure how well the classifier generalises to audio it has never heard.",
-      proof: ["47.2 hours of audio", "Recording-held-out test set"],
-    },
+    displayOrder: 2,
+    highlight:
+      "Reached 72.26% test macro-F1 with a 157K-parameter CNN on DeepShip clips from unseen recordings.",
     problem:
       "Underwater acoustic classification needs reliable models that distinguish vessel signatures while remaining efficient enough for realistic deployment constraints.",
     built:
@@ -99,11 +94,8 @@ export const projects = [
       ],
     },
     categories: ["neuromorphic", "computer-vision", "edge-ai", "software"],
-    homepage: {
-      statement: "Vision systems that respond to change, not redundant frames.",
-      summary:
-        "Research workflows for asynchronous event data, sensor characterisation, compression and embedded feasibility using Prophesee cameras.",
-    },
+    displayOrder: 5,
+    highlight: "Built an automated test rig to characterise individual event-camera pixels under controlled lighting.",
     problem:
       "Event cameras produce asynchronous data that needs specialised tooling for sensor characterisation, event processing and deployment-aware analysis.",
     built:
@@ -187,13 +179,8 @@ export const projects = [
       ],
     },
     categories: ["computer-vision", "software"],
-    featured: true,
-    featuredOrder: 3,
-    homepage: {
-      statement: "From a custom Vision Transformer to a hosted image classifier.",
-      summary:
-        "Implemented a Vision Transformer in PyTorch, compared it with EfficientNet-B2 and deployed the smaller model on Hugging Face Spaces.",
-    },
+    displayOrder: 3,
+    highlight: "Built a Vision Transformer from scratch, then benchmarked and shipped the smaller classifier as an interactive web demo.",
     problem:
       "Image-classification projects should show more than notebook accuracy: they should compare models, support reproducible inference and provide a usable demo.",
     built:
@@ -232,17 +219,27 @@ export const projects = [
     slug: "raspberry-pi-inference-deployment",
     title: "Raspberry Pi Inference Deployment",
     category: "Edge AI",
-    image: "/assets/project-images/raspberry-pi.png",
-    imageAlt: "Raspberry Pi single-board computer",
-    categories: ["edge-ai", "software"],
-    featured: true,
-    featuredOrder: 1,
-    homepage: {
-      statement: "349 ms median processing time for a five-second audio clip.",
-      summary:
-        "Benchmarked six classifiers from raw audio to prediction on Raspberry Pi 5, then ported the selected pipeline to a Pi Zero 2 W.",
-      proof: ["1.17 W measured during inference", "IEEE ISCAS 2027 presentation accepted"],
+    visual: {
+      variant: "hardware",
+      images: [
+        {
+          src: "/assets/project-images/raspberry-pi-zero-2w.jpg",
+          alt: "Front of a Raspberry Pi Zero 2 W single-board computer",
+        },
+      ],
+      credits: [
+        {
+          name: "Raspberry Pi Zero 2 W reference photo by SparkFun Electronics",
+          href: "https://commons.wikimedia.org/wiki/File:18713-Raspberry_Pi_Zero_2_W-02.jpg",
+          license: "CC BY 2.0",
+          licenseHref: "https://creativecommons.org/licenses/by/2.0/",
+        },
+      ],
     },
+    categories: ["edge-ai", "software"],
+    displayOrder: 1,
+    highlight:
+      "Processed five-second audio clips in 349 ms median on a Raspberry Pi Zero 2 W, drawing 1.17 W on average during inference.",
     problem:
       "A low-power device must process incoming audio on time. Model selection depends on preprocessing cost, inference latency and power draw.",
     built:
@@ -270,6 +267,8 @@ export const projects = [
     title: "Document Retrieval Service",
     category: "Software",
     categories: ["software"],
+    displayOrder: 4,
+    highlight: "Shipped an API for semantic search and structured answers, with retrieval and tool execution as separate components.",
     problem:
       "Document search and structured responses need a service that can keep retrieval and tool calls separate from the API layer.",
     built:
@@ -288,6 +287,8 @@ export const projects = [
     image: "/assets/project-images/raspberry-pi.png",
     imageAlt: "Raspberry Pi single-board computer",
     categories: ["software", "edge-ai"],
+    displayOrder: 8,
+    highlight: "Tracked compute and memory use during inference on Raspberry Pi.",
     problem:
       "Embedded inference needs visibility into resource use so model behaviour can be interpreted alongside system constraints.",
     built:
@@ -306,6 +307,8 @@ export const projects = [
     image: "/assets/project-images/cnn-layers.png",
     imageAlt: "Sparse feature-processing diagram used as a neuromorphic systems visual",
     categories: ["neuromorphic", "software", "edge-ai"],
+    displayOrder: 6,
+    highlight: "Reached 5.4× lossless compression while benchmarking four codecs on event-camera data.",
     problem:
       "Event-based sensors can generate data streams that require efficient representation for analysis and embedded feasibility.",
     built:
@@ -324,6 +327,8 @@ export const projects = [
     image: "/assets/project-images/cnn-layers.png",
     imageAlt: "Neural-network feature extraction visual",
     categories: ["computer-vision"],
+    displayOrder: 10,
+    highlight: "Trained Vision Transformers and patch-based models for architecture comparison.",
     problem:
       "Different vision architectures need to be compared to understand trade-offs in training, evaluation and deployment readiness.",
     built:
@@ -342,6 +347,8 @@ export const projects = [
     image: "/assets/project-images/cnn-layers.png",
     imageAlt: "Neural-network feature extraction visual",
     categories: ["software"],
+    displayOrder: 7,
+    highlight: "Compared conventional classifiers and language models on accuracy, latency and cost.",
     problem:
       "Job descriptions can be classified with both classical NLP and modern embedding-based approaches, each with trade-offs.",
     built:
@@ -361,6 +368,8 @@ export const projects = [
     image: "/assets/project-images/bme280-breakout.jpg",
     imageAlt: "BME280 atmospheric sensor breakout board",
     categories: ["edge-ai", "software"],
+    displayOrder: 9,
+    highlight: "Built an Arduino release controller and tested its recovery after power interruptions.",
     problem:
       "High-altitude payload systems need reliable sensing and control logic under practical embedded constraints.",
     built:
@@ -379,6 +388,8 @@ export const projects = [
     image: "/assets/project-images/pulse-oximetry.png",
     imageAlt: "Pulse oximetry sensing principle diagram",
     categories: ["software"],
+    displayOrder: 12,
+    highlight: "Built a sensor workflow to capture and interpret pulse signals.",
     problem:
       "Biomedical sensing projects require careful signal capture, conditioning and interpretation.",
     built:
@@ -397,6 +408,8 @@ export const projects = [
     image: "/assets/project-images/dc-dc-converter.png",
     imageAlt: "DC-DC converter circuit diagram",
     categories: ["software"],
+    displayOrder: 11,
+    highlight: "Modelled and validated bidirectional power conversion for a final-year engineering project.",
     problem:
       "Power electronics systems require careful circuit design, control thinking and validation.",
     built:
@@ -447,10 +460,12 @@ export const currentWork = [
   },
 ];
 
-export function getFeaturedProjects() {
-  return projects
-    .filter((project) => project.featured)
-    .sort((a, b) => a.featuredOrder - b.featuredOrder);
+export function getProjectGroups() {
+  const ordered = [...projects].sort((a, b) => a.displayOrder - b.displayOrder);
+  return {
+    research: ordered.filter((project) => isRealUrl(project.links.publication)),
+    other: ordered.filter((project) => !isRealUrl(project.links.publication)),
+  };
 }
 
 export function getProjectBySlug(slug) {

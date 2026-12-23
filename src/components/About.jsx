@@ -9,10 +9,10 @@ export function About() {
         </div>
         <div className="body-copy">
           <p>
-            I am a software and machine learning engineer with a background in
-            electrical engineering. I have deployed ML on Raspberry Pi and
-            Hugging Face Spaces, and built a document retrieval service with
-            FastAPI and Docker Compose.
+            I build the software around models as well as the models themselves.
+            I have deployed an image classifier for interactive use, built an
+            API for document retrieval, and profiled end-to-end inference on
+            Raspberry Pi.
           </p>
           <p>
             At Western Sydney University, my PhD focuses on learning from

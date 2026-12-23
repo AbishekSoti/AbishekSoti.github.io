@@ -10,6 +10,27 @@ function getImages(project) {
 export function ProjectVisual({ project, loading = "lazy" }) {
   const images = getImages(project);
   const variant = project.visual?.variant || "single";
+  const benchmark = project.visual?.benchmark;
+
+  if (benchmark) {
+    return (
+      <div className="project-benchmark">
+        <strong>{benchmark.title}</strong>
+        <span className="benchmark-note">{benchmark.note}</span>
+        <ul>
+          {benchmark.scores.map(({ label, value }) => (
+            <li key={label}>
+              <span>{label}</span>
+              <strong>{value}%</strong>
+              <span className="benchmark-track" aria-hidden="true">
+                <span style={{ width: value + "%" }} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   if (!images.length) return <span>{project.category}</span>;
 

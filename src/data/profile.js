@@ -7,9 +7,9 @@ export const profile = {
   linkedinUrl: "https://www.linkedin.com/in/abisheksoti",
   scholarUrl: "https://scholar.google.com/citations?user=HF4dEmSb_SQC",
   resumeUrl: "/abishek-soti-resume.pdf",
-  headline: "I build ML systems that run on real hardware.",
+  headline: "I build and deploy machine learning systems.",
   summary:
-    "I work across audio, vision and software. My PhD research asks how models trained on sensor data perform on unseen recordings and what it takes to run them on low-power devices.",
+    "I take models from training and evaluation to deployment. My work includes low-power inference, a hosted image classifier and a document retrieval service.",
   education: [
     {
       degree: "Doctor of Philosophy (PhD)",

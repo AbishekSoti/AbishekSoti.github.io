@@ -53,20 +53,19 @@ def build():
         link("GitHub", "https://github.com/AbishekSoti"),
         link("Google Scholar", "https://scholar.google.com/citations?user=HF4dEmSb_SQC"),
     ]), "links")
-    add("Builds ML systems for audio and vision, with experience in recording-held-out evaluation, "
-        "low-power inference and containerised Python services.")
+    add("Machine learning and software engineering across model development, evaluation and deployment. "
+        "Built low-power inference pipelines, a hosted image classifier and a document retrieval API.")
 
     section("Research &amp; engineering experience")
     add("Doctoral Researcher | ICNS / MARCS, Western Sydney University", "entry")
     add("Machine learning research since August 2025")
-    bullet("Benchmarked six audio classifiers on Raspberry Pi 5. An SVM cut median end-to-end latency "
-           "by <b>76.7%</b> (120.7 to 28.1 ms) with a 0.31 percentage-point macro-F1 drop on the "
-           "supplied ShipsEar split.")
-    bullet("Ported the audio pipeline to Raspberry Pi Zero 2 W. Median latency was <b>349&nbsp;ms</b> "
-           "per five-second clip, with average inference power of <b>1.17&nbsp;W</b>.")
-    bullet("Built reproducible Python pipelines for three acoustic datasets. Split 47.2 hours of DeepShip "
-           "audio by recording before segmentation and achieved <b>72.26% test macro-F1</b> with a "
-           "<b>157K-parameter CNN</b>.")
+    bullet("Cut median end-to-end latency by <b>76.7%</b> (120.7 to 28.1 ms) on Raspberry Pi 5 by selecting "
+           "an SVM after benchmarking six classifiers, with a 0.31 percentage-point macro-F1 drop on "
+           "the supplied ShipsEar split.")
+    bullet("Processed five-second clips in <b>349&nbsp;ms</b> median at <b>1.17&nbsp;W</b> average inference power "
+           "by porting the audio pipeline to Raspberry Pi Zero 2 W.")
+    bullet("Reached <b>72.26% test macro-F1</b> with a <b>157K-parameter CNN</b> on DeepShip. "
+           "Split 47.2 hours of audio by recording before segmentation to evaluate on unseen recordings.")
     add("Research Assistant, Neuromorphic Sensing | Western Sydney University", "entry")
     add("September 2024 - Present")
     bullet("Built an Arduino-controlled Prophesee camera test rig and Python tooling for live capture, "
@@ -74,12 +73,12 @@ def build():
            "event-stream codecs, reaching <b>5.4x lossless compression</b>.")
 
     section("Selected software projects")
-    add("FoodVision Mini | PyTorch, Hugging Face Spaces", "entry")
-    add("Implemented a Vision Transformer from scratch, compared it with EfficientNet-B2 and deployed "
-        "the smaller model for interactive image classification.")
-    add("Document Retrieval Service | FastAPI, Docker Compose", "entry")
-    add("Built a semantic search and structured-response service. Separated retrieval and tool calls "
-        "from the API and deployed the components with Docker Compose.")
+    add("FoodVision Mini | Hosted image classification", "entry")
+    add("Deployed an interactive image classifier on Hugging Face Spaces after benchmarking "
+        "a from-scratch Vision Transformer against EfficientNet-B2.")
+    add("Document Retrieval Service | Semantic search API", "entry")
+    add("Deployed an API that serves semantic search and structured answers. Separated retrieval "
+        "and tool execution from the API layer.")
 
     section("Selected papers")
     add(link("Lightweight Underwater Acoustic Vessel Classification for Embedded Deployment",
