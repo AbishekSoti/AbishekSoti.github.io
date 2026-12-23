@@ -1,0 +1,131 @@
+% Adapted from Jake Gutierrez's resume (https://github.com/jakegut/resume),
+% based on https://github.com/sb2nov/resume.
+% Copyright (c) 2020 Jake Gutierrez
+%
+% Permission is hereby granted, free of charge, to any person obtaining a copy
+% of this software and associated documentation files (the "Software"), to deal
+% in the Software without restriction, including without limitation the rights
+% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+% copies of the Software, and to permit persons to whom the Software is
+% furnished to do so, subject to the following conditions:
+%
+% The above copyright notice and this permission notice shall be included in all
+% copies or substantial portions of the Software.
+%
+% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+% SOFTWARE.
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.63in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\hypersetup{
+  pdfauthor={Abishek Soti},
+  pdftitle={Abishek Soti - Software and Machine Learning Engineer}
+}
+\urlstyle{same}
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\linespread{1.08}
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\large\scshape\raggedright}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+
+\newcommand{\resumeHeading}[4]{%
+  \item
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4}
+  \end{tabular*}}
+\newcommand{\resumeEntries}{\begin{itemize}[leftmargin=0.15in,label={},nosep,itemsep=8pt]}
+\newcommand{\resumeBullets}{\begin{itemize}[leftmargin=0.18in,label=$\bullet$,topsep=4pt,itemsep=3pt,parsep=0pt]\small}
+\newcommand{\resumeLink}[2]{\href{#1}{\underline{#2}}}
+
+\begin{document}
+\begin{center}
+  {\Huge\scshape Abishek Soti}\\[3pt]
+  Software Engineer \textbar{} Machine Learning Engineer\\[3pt]
+  \small Sydney, Australia \enspace\textbar\enspace
+  \resumeLink{https://abisheksoti.github.io/}{Portfolio} \enspace\textbar\enspace
+  \resumeLink{https://www.linkedin.com/in/abisheksoti/}{LinkedIn} \enspace\textbar\enspace
+  \resumeLink{https://github.com/AbishekSoti}{GitHub} \enspace\textbar\enspace
+  \resumeLink{https://scholar.google.com/citations?user=HF4dEmSb_SQC}{Google Scholar}
+\end{center}
+
+\section{Experience}
+\resumeEntries
+  \resumeHeading{Doctoral Researcher}{Research since Aug 2025}
+    {Western Sydney University, ICNS / MARCS}{Sydney, Australia}
+  \resumeBullets
+    \item Cut median latency by \textbf{76.7\%} (120.7 to 28.1 ms) on a Raspberry Pi 5
+      by benchmarking six classifiers and selecting an SVM, with a 0.31 percentage-point
+      macro-F1 drop on the supplied ShipsEar split.
+    \item Ported the inference pipeline to Raspberry Pi Zero 2 W, processing five-second
+      clips in \textbf{349 ms} median at \textbf{1.17 W} average inference power.
+    \item Achieved \textbf{72.26\% test macro-F1} with a 157K-parameter CNN on DeepShip.
+      Split 47.2 hours of audio by recording before segmentation to evaluate on unseen recordings.
+  \end{itemize}
+  \resumeHeading{Research Assistant, Neuromorphic Sensing}{Sep 2024 -- Present}
+    {Western Sydney University, ICNS / MARCS}{Sydney, Australia}
+  \resumeBullets
+    \item Built an Arduino-controlled camera test rig and Python tools for live capture, playback,
+      and pixel characterisation. As a Winter Research Scholar, benchmarked four codecs,
+      reaching \textbf{5.4$\times$ lossless compression} on event-camera data.
+  \end{itemize}
+\end{itemize}
+
+\section{Selected Projects}
+\resumeEntries
+  \item \textbf{\resumeLink{https://abisheksoti.github.io/projects/foodvision-mini-deployed-computer-vision/}{FoodVision Mini}}
+    \textbar{} \textit{Hosted image classification}
+  \resumeBullets
+    \item Deployed an interactive image classifier on Hugging Face Spaces after
+      benchmarking a from-scratch Vision Transformer against EfficientNet-B2.
+  \end{itemize}
+  \item \textbf{\resumeLink{https://abisheksoti.github.io/projects/document-retrieval-service/}{Document Retrieval Service}}
+    \textbar{} \textit{Semantic search API}
+  \resumeBullets
+    \item Deployed an API that serves semantic search and structured answers.
+      Separated retrieval and tool execution from the API layer.
+  \end{itemize}
+\end{itemize}
+
+\section{Selected Papers}
+\resumeEntries
+  \item \small\resumeLink{https://arxiv.org/abs/2610.39371}{Lightweight Underwater Acoustic Vessel Classification for Embedded Deployment}\\
+    First author. Preprint accepted for presentation at IEEE ISCAS 2027.
+  \item \small\resumeLink{https://arxiv.org/abs/2609.29179}{Towards Deployable Underwater Vessel Classification}\\
+    First author. 2026 preprint on compact models and recording-held-out evaluation.
+\end{itemize}
+
+\section{Education}
+\resumeEntries
+  \resumeHeading{Western Sydney University}{Expected late 2028}
+    {PhD, Machine Learning and Signal Processing}{Graduate research scholarship}
+  \item \small Bachelor of Engineering (Honours), Electrical Engineering \hfill Jul 2025
+\end{itemize}
+
+\section{Technical Skills}
+{\small
+  \textbf{ML and evaluation:} PyTorch, scikit-learn, NumPy, CNNs, Transformers,
+  grouped validation, ablation studies\\
+  \textbf{Software and deployment:} Python, SQL, MATLAB, Bash, FastAPI, Docker Compose,
+  Linux, Git, Raspberry Pi, Hugging Face
+}
+\end{document}

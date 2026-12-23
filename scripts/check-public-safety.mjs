@@ -40,6 +40,7 @@ const textExtensions = new Set([
   ".md",
   ".mjs",
   ".svg",
+  ".tex",
   ".toml",
   ".ts",
   ".tsx",

@@ -14,7 +14,7 @@ Abishek Soti is a software engineer, machine learning engineer and PhD researche
 ## Routes
 
 - `/` - Current research, selected work, publications, reading shelf and research radar
-- `/about` - Research, engineering experience and education
+- `/about` - Software engineering, machine learning and PhD background
 - `/projects` - Filterable engineering portfolio
 - `/contact` - Public contact links and embedded resume
 - `/projects/:slug` - Project case studies
@@ -36,9 +36,9 @@ npm run check
 
 This runs the public-safety scan and production build. The generated site is written to `dist/`, including static route entry points and a custom `404.html` for GitHub Pages.
 
-To regenerate the public one-page resume, run `python3 scripts/build-resume.py`
-in an environment with ReportLab installed. The site serves the resulting PDF
-from `public/abishek-soti-resume.pdf`.
+The one-page resume is adapted from [Jake Gutierrez's LaTeX template](https://github.com/jakegut/resume).
+From the repository root, run `tectonic --outdir public scripts/abishek-soti-resume.tex`
+to regenerate the PDF at `public/abishek-soti-resume.pdf`.
 
 ## Deployment
 

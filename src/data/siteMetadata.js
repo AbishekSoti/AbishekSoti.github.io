@@ -11,7 +11,7 @@ export const routeMetadata = {
   "/about": {
     title: "About | Abishek Soti",
     description:
-      "Abishek Soti's doctoral research, neuromorphic sensing experience and electrical engineering background at Western Sydney University.",
+      "Abishek Soti builds and deploys machine learning systems, from hosted image classification and document search APIs to low-power inference.",
   },
   "/projects": {
     title: "Projects | Abishek Soti",
